@@ -23,7 +23,7 @@ function App() {
     <>
       <Header />
       <main className="page">
-        <button onClick={() => setShowFeed(prev => !prev)}>
+        <button className="toggle-btn" onClick={() => setShowFeed(prev => !prev)}>
           {showFeed ? "Ẩn bảng tin" : "Hiện bảng tin"}
         </button>
         {showFeed && <NewsFeed posts={posts} onLike={handleLike} />}
