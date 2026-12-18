@@ -15,18 +15,24 @@ function formatCurrentTime() {
 function App() {
   const [posts, setPosts] = useState(initialPosts);
   const [showFeed, setShowFeed] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
   console.log("Render App");
 
-  function handleLike(id) {
-    setPosts(prev => prev.map(post =>
-      post.id === id
-        ? {
-            ...post,
-            liked: !post.liked,
-            likes: post.liked ? post.likes - 1 : post.likes + 1,
-          }
-        : post
-    ));
+  function handleReact(id, emoji) {
+    setPosts(prev => prev.map(post => {
+      if (post.id !== id) return post;
+      const isSameReaction = post.userReaction === emoji;
+      const nextLikes = isSameReaction
+        ? post.likes - 1
+        : post.userReaction === null
+          ? post.likes + 1
+          : post.likes;
+      return {
+        ...post,
+        userReaction: isSameReaction ? null : emoji,
+        likes: nextLikes,
+      };
+    }));
   }
 
   function handleAddPost(author, content, avatar = "") {
@@ -37,10 +43,16 @@ function App() {
       time: formatCurrentTime(),
       content,
       likes: 0,
-      liked: false,
+      userReaction: null,
       comments: [],
     };
     setPosts(prev => [newPost, ...prev]);
+  }
+
+  function handleEditPost(id, newContent) {
+    setPosts(prev => prev.map(post =>
+      post.id === id ? { ...post, content: newContent, edited: true } : post
+    ));
   }
 
   function handleDeletePost(id) {
@@ -61,13 +73,31 @@ function App() {
     ));
   }
 
+  function handleDeleteComment(postId, commentId) {
+    setPosts(prev => prev.map(post =>
+      post.id === postId
+        ? {
+            ...post,
+            comments: (post.comments || []).filter(comment => comment.id !== commentId),
+          }
+        : post
+    ));
+  }
+
   useEffect(() => {
     document.title = `Letters Social - ${posts.length} bài viết`;
   }, [posts.length]);
 
+  useEffect(() => {
+    document.body.classList.toggle("dark", darkMode);
+  }, [darkMode]);
+
   return (
     <>
-      <Header />
+      <Header
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode(prev => !prev)}
+      />
       <main className="page">
         <CreatePostForm onAddPost={handleAddPost} />
         <button className="toggle-btn" onClick={() => setShowFeed(prev => !prev)}>
@@ -76,9 +106,11 @@ function App() {
         {showFeed && (
           <NewsFeed
             posts={posts}
-            onLike={handleLike}
+            onReact={handleReact}
+            onEdit={handleEditPost}
             onDelete={handleDeletePost}
             onAddComment={handleAddComment}
+            onDeleteComment={handleDeleteComment}
           />
         )}
       </main>

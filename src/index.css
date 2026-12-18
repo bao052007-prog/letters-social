@@ -1,13 +1,54 @@
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --border-input: #cbd5e1;
+  --divider: #f1f5f9;
+  --pill-bg: #f1f5f9;
+  --footer-bg: #e2e8f0;
+  --footer-text: #475569;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  --shadow-hover: 0 8px 20px rgba(15, 23, 42, 0.08);
+  --header-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  --toggle-bg: #0f172a;
+  --toggle-hover: #334155;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-soft: #0f172a;
+  --text: #f1f5f9;
+  --text-secondary: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --border-input: #475569;
+  --divider: #334155;
+  --pill-bg: #334155;
+  --footer-bg: #1e293b;
+  --footer-text: #94a3b8;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.4);
+  --header-bg: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  --toggle-bg: #334155;
+  --toggle-hover: #475569;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg);
+  color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   line-height: 1.5;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 #root {
@@ -17,23 +58,45 @@ body {
 }
 
 .header {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: var(--header-bg);
   color: white;
-  text-align: center;
-  padding: 28px 16px;
+  padding: 24px 16px;
   box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
 }
 
+.header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
 .header h1 {
-  margin: 0 0 6px;
-  font-size: 28px;
+  margin: 0 0 4px;
+  font-size: 26px;
   letter-spacing: -0.02em;
 }
 
 .header p {
   margin: 0;
   color: #dbeafe;
-  font-size: 15px;
+  font-size: 14.5px;
+}
+
+.theme-toggle-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.theme-toggle-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.26);
 }
 
 .page {
@@ -45,12 +108,12 @@ body {
 }
 
 .create-post-form {
-  background: white;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 18px 20px;
   margin-bottom: 18px;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -59,7 +122,7 @@ body {
 .create-post-form h3 {
   margin: 0 0 4px;
   font-size: 16px;
-  color: #1e293b;
+  color: var(--text-secondary);
 }
 
 .form-input,
@@ -67,13 +130,13 @@ body {
 .comment-author-input,
 .comment-text-input {
   width: 100%;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-input);
   border-radius: 9px;
   padding: 10px 12px;
   font-family: inherit;
   font-size: 14px;
-  color: #0f172a;
-  background: #f8fafc;
+  color: var(--text);
+  background: var(--surface-soft);
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -83,7 +146,7 @@ body {
 .comment-text-input:focus {
   outline: none;
   border-color: #2563eb;
-  background: white;
+  background: var(--surface);
 }
 
 .form-textarea {
@@ -155,32 +218,32 @@ body {
 
 .feed h2 {
   font-size: 18px;
-  color: #334155;
+  color: var(--text-secondary);
   margin: 0 0 14px;
 }
 
 .empty-feed {
-  background: white;
-  border: 1px dashed #cbd5e1;
+  background: var(--surface);
+  border: 1px dashed var(--border-input);
   border-radius: 14px;
   padding: 28px 16px;
   text-align: center;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .post-card {
-  background: white;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 18px 20px;
   margin: 14px 0;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
 }
 
 .post-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-hover);
 }
 
 .post-meta,
@@ -189,6 +252,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .post-author {
@@ -211,6 +275,11 @@ body {
   flex-shrink: 0;
 }
 
+.post-edited {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
 .post-meta-right {
   display: flex;
   align-items: center;
@@ -218,23 +287,45 @@ body {
 }
 
 .post-time {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 12px;
-  background: #f1f5f9;
+  background: var(--pill-bg);
   padding: 4px 10px;
   border-radius: 999px;
 }
 
 .post-content {
   margin: 14px 0 16px;
-  color: #1e293b;
+  color: var(--text-secondary);
   font-size: 15.5px;
   white-space: pre-wrap;
 }
 
+.edit-post-form {
+  margin: 14px 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cancel-btn {
+  background: var(--pill-bg);
+  color: var(--text-secondary);
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: var(--border);
+}
+
 .post-actions {
   padding-top: 12px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--divider);
 }
 
 .post-stats {
@@ -245,9 +336,40 @@ body {
 
 .post-likes,
 .post-comments-count {
-  color: #475569;
+  color: var(--text-muted);
   font-size: 14px;
   font-weight: 500;
+}
+
+.reaction-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reaction-btn {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.reaction-btn:hover:not(:disabled) {
+  background: var(--pill-bg);
+  transform: scale(1.08);
+}
+
+.reaction-btn.active {
+  background: #dbeafe;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+body.dark .reaction-btn.active {
+  background: #1e3a8a;
+  border-color: #60a5fa;
 }
 
 button {
@@ -276,31 +398,23 @@ button:disabled {
 }
 
 .toggle-btn {
-  background: #0f172a;
+  background: var(--toggle-bg);
 }
 
 .toggle-btn:hover:not(:disabled) {
-  background: #334155;
+  background: var(--toggle-hover);
 }
 
-.like-btn {
+.edit-btn {
   background: #eff6ff;
   color: #1d4ed8;
   border: 1px solid #bfdbfe;
+  padding: 5px 10px;
+  font-size: 12.5px;
 }
 
-.like-btn:hover:not(:disabled) {
+.edit-btn:hover:not(:disabled) {
   background: #dbeafe;
-}
-
-.like-btn.liked {
-  background: #fff1f2;
-  color: #e11d48;
-  border-color: #fecdd3;
-}
-
-.like-btn.liked:hover:not(:disabled) {
-  background: #ffe4e6;
 }
 
 .delete-btn {
@@ -318,7 +432,7 @@ button:disabled {
 .comments-section {
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--divider);
 }
 
 .comments-list {
@@ -331,8 +445,8 @@ button:disabled {
 }
 
 .comment-item {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 8px 12px;
 }
@@ -345,15 +459,34 @@ button:disabled {
   margin-bottom: 2px;
 }
 
+.comment-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .comment-time {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 11.5px;
+}
+
+.comment-delete-btn {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 2px 6px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.comment-delete-btn:hover:not(:disabled) {
+  background: #fee2e2;
+  color: #dc2626;
 }
 
 .comment-text {
   margin: 0;
   font-size: 14px;
-  color: #334155;
+  color: var(--text-secondary);
 }
 
 .comment-form {
@@ -388,7 +521,7 @@ button:disabled {
 .footer {
   text-align: center;
   padding: 18px 16px;
-  background: #e2e8f0;
-  color: #475569;
+  background: var(--footer-bg);
+  color: var(--footer-text);
   font-size: 14px;
 }
