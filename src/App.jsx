@@ -29,10 +29,11 @@ function App() {
     ));
   }
 
-  function handleAddPost(author, content) {
+  function handleAddPost(author, content, avatar = "") {
     const newPost = {
       id: Date.now(),
       author,
+      avatar,
       time: formatCurrentTime(),
       content,
       likes: 0,

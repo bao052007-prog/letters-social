@@ -4,9 +4,11 @@ function PostCard({ post, onLike, onDelete, onAddComment }) {
   console.log("Render PostCard:", post.id);
   const [commentAuthor, setCommentAuthor] = useState("");
   const [commentText, setCommentText] = useState("");
+  const [imgError, setImgError] = useState(false);
 
   const initial = post.author.trim().charAt(0).toUpperCase();
   const comments = post.comments || [];
+  const showAvatarImg = Boolean(post.avatar) && !imgError;
 
   function handleCommentSubmit(e) {
     e.preventDefault();
@@ -22,7 +24,16 @@ function PostCard({ post, onLike, onDelete, onAddComment }) {
     <article className="post-card">
       <div className="post-meta">
         <div className="post-author">
-          <span className="post-avatar" aria-hidden="true">{initial}</span>
+          {showAvatarImg ? (
+            <img
+              className="post-avatar-img"
+              src={post.avatar}
+              alt={post.author}
+              onError={() => setImgError(true)}
+            />
+          ) : (
+            <span className="post-avatar" aria-hidden="true">{initial}</span>
+          )}
           <strong>{post.author}</strong>
         </div>
         <div className="post-meta-right">

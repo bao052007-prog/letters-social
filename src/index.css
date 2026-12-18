@@ -95,6 +95,60 @@ body {
   justify-content: flex-end;
 }
 
+.avatar-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.avatar-preview-img,
+.post-avatar-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #bfdbfe;
+  flex-shrink: 0;
+}
+
+.avatar-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.avatar-upload-btn:hover {
+  background: #dbeafe;
+}
+
+.avatar-url-input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.avatar-clear-btn {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.avatar-clear-btn:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
 .feed {
   margin-top: 20px;
 }
