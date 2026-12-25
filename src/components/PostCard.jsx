@@ -1,24 +1,20 @@
 import { useState } from "react";
 
-const REACTIONS = [
-  { emoji: "❤️", label: "Tim" },
-  { emoji: "👍", label: "Thích" },
-  { emoji: "😂", label: "Haha" },
-  { emoji: "😮", label: "Wow" },
-  { emoji: "😢", label: "Buồn" },
-];
-
-function PostCard({ post, onReact, onEdit, onDelete, onAddComment, onDeleteComment }) {
+function PostCard({ post, onLike, onTogglePin, onEdit, onDelete, onAddComment, onDeleteComment }) {
   console.log("Render PostCard:", post.id);
+  const [expanded, setExpanded] = useState(false);
   const [commentAuthor, setCommentAuthor] = useState("");
   const [commentText, setCommentText] = useState("");
-  const [imgError, setImgError] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
+  const [postImageError, setPostImageError] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState(post.content);
 
+  const isLongPost = post.content.length > 120;
   const initial = post.author.trim().charAt(0).toUpperCase();
   const comments = post.comments || [];
-  const showAvatarImg = Boolean(post.avatar) && !imgError;
+  const showAvatarImg = Boolean(post.avatar) && !avatarError;
+  const showPostImage = Boolean(post.image) && !postImageError;
 
   function handleCommentSubmit(e) {
     e.preventDefault();
@@ -44,7 +40,7 @@ function PostCard({ post, onReact, onEdit, onDelete, onAddComment, onDeleteComme
   }
 
   return (
-    <article className="post-card">
+    <article className={`post-card ${post.pinned ? "pinned" : ""}`}>
       <div className="post-meta">
         <div className="post-author">
           {showAvatarImg ? (
@@ -52,18 +48,28 @@ function PostCard({ post, onReact, onEdit, onDelete, onAddComment, onDeleteComme
               className="post-avatar-img"
               src={post.avatar}
               alt={post.author}
-              onError={() => setImgError(true)}
+              onError={() => setAvatarError(true)}
             />
           ) : (
             <span className="post-avatar" aria-hidden="true">{initial}</span>
           )}
           <div>
             <strong>{post.author}</strong>
+            {post.pinned && <span className="post-pinned-badge"> 📌 Đã ghim</span>}
             {post.edited && <span className="post-edited"> · đã chỉnh sửa</span>}
           </div>
         </div>
         <div className="post-meta-right">
+          {post.topic && <span className="post-topic">{post.topic}</span>}
           <span className="post-time">{post.time}</span>
+          <button
+            type="button"
+            className={`pin-btn ${post.pinned ? "active" : ""}`}
+            onClick={() => onTogglePin(post.id)}
+            title={post.pinned ? "Bỏ ghim bài viết" : "Ghim lên đầu"}
+          >
+            📌 {post.pinned ? "Bỏ ghim" : "Ghim"}
+          </button>
           {!isEditing && (
             <button
               type="button"
@@ -108,34 +114,46 @@ function PostCard({ post, onReact, onEdit, onDelete, onAddComment, onDeleteComme
           </div>
         </form>
       ) : (
-        <p className="post-content">{post.content}</p>
+        <div className="post-body">
+          <p className="post-content">
+            {expanded || !isLongPost
+              ? post.content
+              : post.content.slice(0, 120) + "..."}
+          </p>
+          {isLongPost && (
+            <button
+              type="button"
+              className="expand-btn"
+              onClick={() => setExpanded(v => !v)}
+            >
+              {expanded ? "Thu gọn" : "Xem thêm"}
+            </button>
+          )}
+          {showPostImage && (
+            <div className="post-image-wrap">
+              <img
+                className="post-image"
+                src={post.image}
+                alt={`Ảnh bài viết của ${post.author}`}
+                onError={() => setPostImageError(true)}
+              />
+            </div>
+          )}
+        </div>
       )}
 
       <div className="post-actions">
         <div className="post-stats">
-          <span className="post-likes">
-            {post.userReaction || "❤️"} {post.likes} cảm xúc
-          </span>
           <span className="post-comments-count">💬 {comments.length} bình luận</span>
         </div>
 
-        <div className="reaction-bar" role="group" aria-label="Thả cảm xúc">
-          {REACTIONS.map(({ emoji, label }) => {
-            const isActive = post.userReaction === emoji;
-            return (
-              <button
-                key={emoji}
-                type="button"
-                className={`reaction-btn ${isActive ? "active" : ""}`}
-                onClick={() => onReact(post.id, emoji)}
-                title={isActive ? `Bỏ ${label}` : label}
-                aria-pressed={isActive}
-              >
-                {emoji}
-              </button>
-            );
-          })}
-        </div>
+        <button
+          type="button"
+          className={`like-btn ${post.liked ? "liked" : ""}`}
+          onClick={() => onLike(post.id)}
+        >
+          {post.liked ? "❤️ Đã thích" : "♡ Thích"} ({post.likes})
+        </button>
       </div>
 
       <div className="comments-section">
