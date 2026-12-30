@@ -34,10 +34,8 @@ function Header({
   searchQuery,
   onSearchChange,
   showFeed,
-  showMap,
   savedOnly,
   onSelectFeedTab,
-  onToggleMap,
   onToggleSavedTab,
   onToggleForm,
 }) {
@@ -69,19 +67,11 @@ function Header({
       <nav className="fb-header-center" aria-label="Điều hướng chính">
         <button
           type="button"
-          className={`fb-nav-tab ${showFeed && !savedOnly && !showMap ? "active" : ""}`}
+          className={`fb-nav-tab ${showFeed && !savedOnly ? "active" : ""}`}
           onClick={onSelectFeedTab}
           title="Bảng tin"
         >
           🏠 <span>Bảng tin</span>
-        </button>
-        <button
-          type="button"
-          className={`fb-nav-tab ${showMap ? "active" : ""}`}
-          onClick={onToggleMap}
-          title="Bản đồ cộng đồng"
-        >
-          🗺️ <span>Bản đồ</span>
         </button>
         <button
           type="button"

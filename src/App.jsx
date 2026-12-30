@@ -52,7 +52,6 @@ function App() {
   const [posts, setPosts] = useState(loadSavedPosts);
   const [showFeed, setShowFeed] = useState(true);
   const [showForm, setShowForm] = useState(false);
-  const [showMap, setShowMap] = useState(true);
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [focusLocation, setFocusLocation] = useState(null);
   const [attachLocation, setAttachLocation] = useState(false);
@@ -293,12 +292,9 @@ function App() {
   }
 
   function handleViewLocation(location) {
-    setShowMap(true);
     setSelectedLocation(location);
     setFocusLocation({ ...location });
-    setTimeout(() => {
-      document.getElementById("community-map")?.scrollIntoView({ behavior: "smooth" });
-    }, 50);
+    document.getElementById("community-map")?.scrollIntoView({ behavior: "smooth" });
   }
 
   async function handleSharePost(post) {
@@ -331,7 +327,6 @@ function App() {
 
   function handleSelectFeedTab() {
     setShowFeed(true);
-    setShowMap(false);
     setSavedOnly(false);
   }
 
@@ -361,10 +356,8 @@ function App() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         showFeed={showFeed}
-        showMap={showMap}
         savedOnly={savedOnly}
         onSelectFeedTab={handleSelectFeedTab}
-        onToggleMap={() => setShowMap(v => !v)}
         onToggleSavedTab={() => {
           setShowFeed(true);
           setSavedOnly(v => !v);
@@ -431,14 +424,6 @@ function App() {
             </button>
             <button
               type="button"
-              className={`fb-menu-item ${showMap ? "active" : ""}`}
-              onClick={() => setShowMap(v => !v)}
-            >
-              <span className="fb-menu-icon">🗺️</span>
-              <span className="fb-menu-label">{showMap ? "Ẩn bản đồ" : "Bản đồ cộng đồng"}</span>
-            </button>
-            <button
-              type="button"
               className="fb-menu-item"
               onClick={handleReloadFromApi}
               disabled={reloadingApi || loading}
@@ -480,13 +465,6 @@ function App() {
                 onClick={() => setShowForm(v => !v)}
               >
                 {showForm ? "✕ Đóng biểu mẫu" : "✍️ Tạo bài viết"}
-              </button>
-              <button
-                type="button"
-                className="fb-composer-action"
-                onClick={() => setShowMap(v => !v)}
-              >
-                {showMap ? "🗺️ Ẩn bản đồ" : "📍 Check-in bản đồ"}
               </button>
               <button
                 type="button"
@@ -698,49 +676,47 @@ function App() {
       )}
 
       <footer className="site-bottom-section">
-        <div className={`bottom-grid ${showMap ? "" : "single-col"}`}>
+        <div className="bottom-grid">
           <div className="bottom-left-info">
             <Footer />
           </div>
 
-          {showMap && (
-            <div id="community-map" className="bottom-right-col">
-              <section className="map-panel bottom-right-map">
-                <div className="map-panel-header">
-                  <h2>Bản đồ cộng đồng Letters Social Mini</h2>
-                  {selectedLocation && (
-                    <button
-                      type="button"
-                      className={`attach-loc-btn ${attachLocation ? "active" : ""}`}
-                      onClick={() => {
-                        const next = !attachLocation;
-                        setAttachLocation(next);
-                        if (next) {
-                          setShowForm(true);
-                          showToast("📍 Đã chọn vị trí cho bài đăng mới!");
-                          window.scrollTo({ top: 0, behavior: "smooth" });
-                        }
-                      }}
-                    >
-                      {attachLocation
-                        ? "✅ Đã gắn vị trí vào bài đăng"
-                        : "📍 Sử dụng vị trí này cho bài đăng"}
-                    </button>
-                  )}
-                </div>
-                <MapView
-                  onLocationChange={setSelectedLocation}
-                  focusLocation={focusLocation}
-                  postLocations={postLocations}
-                />
-                <p className="map-coords">
-                  {selectedLocation
-                    ? `Đã chọn: ${selectedLocation.lat.toFixed(5)}, ${selectedLocation.lng.toFixed(5)}`
-                    : "Nhấn vào bản đồ hoặc tìm địa điểm để chọn vị trí."}
-                </p>
-              </section>
-            </div>
-          )}
+          <div id="community-map" className="bottom-right-col">
+            <section className="map-panel bottom-right-map">
+              <div className="map-panel-header">
+                <h2>Bản đồ cộng đồng Letters Social Mini</h2>
+                {selectedLocation && (
+                  <button
+                    type="button"
+                    className={`attach-loc-btn ${attachLocation ? "active" : ""}`}
+                    onClick={() => {
+                      const next = !attachLocation;
+                      setAttachLocation(next);
+                      if (next) {
+                        setShowForm(true);
+                        showToast("📍 Đã chọn vị trí cho bài đăng mới!");
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }
+                    }}
+                  >
+                    {attachLocation
+                      ? "✅ Đã gắn vị trí vào bài đăng"
+                      : "📍 Sử dụng vị trí này cho bài đăng"}
+                  </button>
+                )}
+              </div>
+              <MapView
+                onLocationChange={setSelectedLocation}
+                focusLocation={focusLocation}
+                postLocations={postLocations}
+              />
+              <p className="map-coords">
+                {selectedLocation
+                  ? `Đã chọn: ${selectedLocation.lat.toFixed(5)}, ${selectedLocation.lng.toFixed(5)}`
+                  : "Nhấn vào bản đồ hoặc tìm địa điểm để chọn vị trí."}
+              </p>
+            </section>
+          </div>
         </div>
       </footer>
     </>
