@@ -697,46 +697,52 @@ function App() {
         </div>
       )}
 
-      <Footer />
+      <footer className="site-bottom-section">
+        <div className={`bottom-grid ${showMap ? "" : "single-col"}`}>
+          <div className="bottom-left-info">
+            <Footer />
+          </div>
 
-      {showMap && (
-        <div id="community-map" className="bottom-map-wrapper">
-          <section className="map-panel bottom-right-map">
-            <div className="map-panel-header">
-              <h2>Bản đồ cộng đồng Letters Social Mini</h2>
-              {selectedLocation && (
-                <button
-                  type="button"
-                  className={`attach-loc-btn ${attachLocation ? "active" : ""}`}
-                  onClick={() => {
-                    const next = !attachLocation;
-                    setAttachLocation(next);
-                    if (next) {
-                      setShowForm(true);
-                      showToast("📍 Đã chọn vị trí cho bài đăng mới!");
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }
-                  }}
-                >
-                  {attachLocation
-                    ? "✅ Đã gắn vị trí vào bài đăng"
-                    : "📍 Sử dụng vị trí này cho bài đăng"}
-                </button>
-              )}
+          {showMap && (
+            <div id="community-map" className="bottom-right-col">
+              <section className="map-panel bottom-right-map">
+                <div className="map-panel-header">
+                  <h2>Bản đồ cộng đồng Letters Social Mini</h2>
+                  {selectedLocation && (
+                    <button
+                      type="button"
+                      className={`attach-loc-btn ${attachLocation ? "active" : ""}`}
+                      onClick={() => {
+                        const next = !attachLocation;
+                        setAttachLocation(next);
+                        if (next) {
+                          setShowForm(true);
+                          showToast("📍 Đã chọn vị trí cho bài đăng mới!");
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }
+                      }}
+                    >
+                      {attachLocation
+                        ? "✅ Đã gắn vị trí vào bài đăng"
+                        : "📍 Sử dụng vị trí này cho bài đăng"}
+                    </button>
+                  )}
+                </div>
+                <MapView
+                  onLocationChange={setSelectedLocation}
+                  focusLocation={focusLocation}
+                  postLocations={postLocations}
+                />
+                <p className="map-coords">
+                  {selectedLocation
+                    ? `Đã chọn: ${selectedLocation.lat.toFixed(5)}, ${selectedLocation.lng.toFixed(5)}`
+                    : "Nhấn vào bản đồ hoặc tìm địa điểm để chọn vị trí."}
+                </p>
+              </section>
             </div>
-            <MapView
-              onLocationChange={setSelectedLocation}
-              focusLocation={focusLocation}
-              postLocations={postLocations}
-            />
-            <p className="map-coords">
-              {selectedLocation
-                ? `Đã chọn: ${selectedLocation.lat.toFixed(5)}, ${selectedLocation.lng.toFixed(5)}`
-                : "Nhấn vào bản đồ hoặc tìm địa điểm để chọn vị trí."}
-            </p>
-          </section>
+          )}
         </div>
-      )}
+      </footer>
     </>
   );
 }
