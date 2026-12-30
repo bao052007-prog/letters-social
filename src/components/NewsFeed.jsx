@@ -1,7 +1,19 @@
 import { useEffect } from "react";
 import PostCard from "./PostCard";
 
-function NewsFeed({ posts, onLike, onTogglePin, onEdit, onDelete, onAddComment, onDeleteComment }) {
+function NewsFeed({
+  posts,
+  onLike,
+  onTogglePin,
+  onToggleSave,
+  onEdit,
+  onDelete,
+  onAddComment,
+  onDeleteComment,
+  onViewLocation,
+  onPreviewImage,
+  onShare,
+}) {
   console.log("Render NewsFeed");
   useEffect(() => {
     console.log("NewsFeed: effect setup");
@@ -21,10 +33,14 @@ function NewsFeed({ posts, onLike, onTogglePin, onEdit, onDelete, onAddComment, 
           post={post}
           onLike={onLike}
           onTogglePin={onTogglePin}
+          onToggleSave={onToggleSave}
           onEdit={onEdit}
           onDelete={onDelete}
           onAddComment={onAddComment}
           onDeleteComment={onDeleteComment}
+          onViewLocation={onViewLocation}
+          onPreviewImage={onPreviewImage}
+          onShare={onShare}
         />
       ))}
     </section>
