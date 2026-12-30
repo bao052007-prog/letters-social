@@ -1363,3 +1363,19 @@ button:disabled {
     flex: 1 1 100%;
   }
 }
+
+/* Map below Footer aligned to the right */
+.bottom-map-wrapper {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bottom-right-map {
+  width: 100%;
+  max-width: 560px;
+  margin-bottom: 0;
+}
